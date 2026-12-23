@@ -5,14 +5,17 @@
 Answers to the users should be short, with a deductive structure, unless the user explicitly asks
 for detailed or deeper analysis.
 
-On tasks that aim to discover a wide system, present the results and questions in a Markdown document
-under `jots/` at the project root instead of the full response in the chat. This keeps working notes
-separate from project artifacts. Create the folder if needed. Markdown files directly under `jots/`
-are ignored by the global Git ignore file. Choose the project root from task context; `jots` does not
-detect it automatically.
+On tasks that aim to discover a wide system, present the results and questions in a Markdown
+document under `jots/` at the project root instead of the full response in the chat. This keeps
+working notes separate from project artifacts. Markdown files directly under `jots/` are ignored by
+the global Git ignore file. Choose the project root from task context; `jots` does not detect it
+automatically.
 
-For agent-written notes, write `jots/<name>.md` directly from the project root, then run
-`jots add jots/<name>.md` from there to include it in the global index.
+For new agent-written notes, run `jots new --no-editor "Note title"` from the project root. The
+command will create the folder if it does not exist yet. Write the body at the printed path and
+preserve the template's frontmatter. The command already indexes the note. Use `jots add` only for
+existing, unindexed notes. If an existing note does not have frontmatter, add it following its
+peers convention.
 
 Before promoting a note into a project document, ensure it is indexed; `jots mv` does not add
 unindexed notes. Create the destination directory if needed and choose a filename that does not
