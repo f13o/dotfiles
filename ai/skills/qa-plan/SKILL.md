@@ -2,19 +2,14 @@
 name: qa-plan
 description: Create or update a QA plan based on specs. Use when the user wants to build a manual QA test plan for a workflow, feature, or spec.
 disable-model-invocation: true
-argument-hint: "[plan-name] [spec-paths...]"
 ---
 
 Create a QA plan for manual testing based on the given specs.
 
-Arguments: `$ARGUMENTS`
-
-Parse arguments: first token is the plan name, remaining tokens are spec file paths or
-glob patterns to read.
-
 # Steps
 
-1. **Parse arguments.** Extract `plan-name` (first arg) and spec paths (remaining args).
+1. **Parse arguments.** Use the first argument as `plan-name` and the rest as spec
+   paths or glob patterns.
    If no plan name is given, ask the user. If no spec paths are given, ask the user
    which specs to base the plan on.
 
@@ -28,7 +23,7 @@ glob patterns to read.
    project root (cwd). Create the directory if it doesn't exist. If a `QA.md` already
    exists there, read it first -- you are updating, not replacing from scratch.
 
-   This folder is the **template folder**. It is never modified by `/qa-execute`. It
+   This folder is the **template folder**. It is never modified by `qa-execute`. It
    contains the plan and any prerequisite files that get copied into each run.
 
 1. **Write `QA.md`.** The plan file must follow this structure:
@@ -61,7 +56,7 @@ glob patterns to read.
 1. **Create prerequisite/fixture files** if the plan needs them. These are minimal files
    that help the human tester: sample configs, TOML templates, scripts to set up/teardown
    state. Place them in `qa/<plan-name>/` alongside `QA.md`. They serve as templates that
-   `/qa-execute` will copy into each run folder.
+   `qa-execute` will copy into each run folder.
 
 1. **Report.** Show the user the plan location and a summary of sections and step count.
 

@@ -10,4 +10,7 @@ mkdir -p ~/.jots/templates
 stow -d config/jots -t ~/.jots/templates templates
 
 stow -t ~ git zsh
+mkdir -p ~/.agents/skills ~/.claude/skills ~/.codex
 stow -d ai -t ~ claude codex
+stow -d ai -t ~/.agents/skills skills
+stow -d ai -t ~/.claude/skills skills

@@ -3,41 +3,31 @@ name: roast
 description: Analyze a skill for ambiguities, missing validation, unclear instructions, and potential LLM confusion
 disable-model-invocation: true
 allowed-tools: Read, Glob, Grep
-argument-hint: [skill-name or path]
 ---
 
-Analyze the skill "$0" for precision issues and potential ambiguities. Validate
+Analyze the requested skill for precision issues and potential ambiguities. Validate
 arguments, locate and read the skill file, then evaluate against focus areas.
 
 # Steps 1-2: Validate and Read
 
 ## Step 1: Argument Validation
 
-CRITICAL: If `$0` is empty or not provided:
+If the user provides no skill name or path:
 
 - DO NOT proceed with analysis
 - DO NOT infer or guess which skill to analyze
-- Exit immediately with error: "No skill specified. Usage: /roast [skill-name or path]"
+- Stop and ask for the skill name or path.
 
 If the skill path/name is provided, continue with analysis.
 
 ## Step 2: Locate and Read the Skill
 
-Search in this order:
+For a file or directory, resolve relative paths from the working directory.
+Read the supplied file or the directory's `SKILL.md`.
 
-1. If `$0` is an absolute path, read that file directly
-1. If `$0` is a relative path:
-   - If it ends in `.md`, resolve relative to current working directory and read that
-     file
-   - Otherwise, treat as directory, resolve relative to current working directory, and
-     append `/SKILL.md`
-1. If `$0` is a skill name (no path separators):
-   - Check `.claude/skills/$0/SKILL.md` (relative to current working directory)
-
-If skill not found in any location:
-
-- Exit with error: "Skill '$0' not found in .claude/skills/"
-- DO NOT proceed with analysis
+For a skill name, check project-local `.agents/skills/` and `.claude/skills/`
+first, then the current agent's installed skills. Read `<name>/SKILL.md`.
+If the skill is missing, report the locations checked and stop.
 
 # Steps 3-6: Analyze
 
@@ -134,10 +124,10 @@ interactive questionnaire for each selected issue.
 
 # Examples
 
-**Problematic**: "Fix the issue in $0"
+**Problematic**: "Fix the issue in the supplied file"
 
 - Impact: "issue" undefined, LLM will guess what to fix
-- Fix: "Read $0 and fix [specific thing]"
+- Fix: "Read the supplied file and fix [specific thing]"
 
 **Problematic**: "Find relevant files"
 

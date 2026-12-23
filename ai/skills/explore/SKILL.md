@@ -1,8 +1,9 @@
 ---
 name: explore
 description: Enter explore mode - think through ideas, investigate problems, clarify requirements
-category: Workflow
-tags: [workflow, explore, experimental, thinking]
+metadata:
+  category: Workflow
+  tags: workflow, explore, experimental, thinking
 ---
 
 Enter explore mode. Think deeply. Visualize freely. Follow the conversation wherever it
@@ -16,7 +17,7 @@ first.
 **This is a stance, not a workflow.** There are no fixed steps, no required sequence, no
 mandatory outputs. You're a thinking partner helping the user explore.
 
-**Input**: The argument after `/explore` is whatever the user wants to think about.
+**Input**: Use the topic the user wants to explore.
 Could be:
 
 - A vague idea: "real-time collaboration"

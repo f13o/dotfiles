@@ -1,7 +1,6 @@
 ---
 name: pr-draft
 description: Draft a PR description from the current branch's changes
-user-invocable: true
 ---
 
 # Draft PR Description
@@ -13,8 +12,7 @@ Generate a concise PR description based on the current branch's changes.
 1. Run `git log main..HEAD --oneline` and `git diff main...HEAD --stat` to understand
    what changed
 2. Look for a PR template at `.github/PULL_REQUEST_TEMPLATE.md` in the repo root.
-   If it does not exist, use the default template from this skill's folder at
-   `claude/.claude/skills/pr-draft/DEFAULT_TEMPLATE.md`
+   If it does not exist, use `DEFAULT_TEMPLATE.md` beside this `SKILL.md`.
 3. Fill in the template sections following these guidelines:
 
 ### Context

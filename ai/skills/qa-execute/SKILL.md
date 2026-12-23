@@ -2,12 +2,9 @@
 name: qa-execute
 description: Execute a QA plan step by step with a human tester. Use when the user wants to run through a QA plan, report results, and generate a findings report.
 disable-model-invocation: true
-argument-hint: [plan-name]
 ---
 
 Execute a QA plan interactively with a human tester.
-
-Arguments: `$ARGUMENTS`
 
 The first argument is the plan name (folder name under `qa/`). If not given, list
 available plans in `qa/` and ask the user to pick one.
@@ -30,8 +27,7 @@ available plans in `qa/` and ask the user to pick one.
 
    a. Print the step number, action, and expected outcome clearly.
 
-   b. Ask the user to execute the step and report what happened. Use AskUserQuestion
-   with a text field. Suggested prompt:
+   b. Ask the user to execute the step and report what happened in their own words.
    `"Step <N>: <action summary>. What happened? (pass / fail + details / skip)"` Hint
    the user to include UX observations: Was the output confusing? Was an error message
    unhelpful? Did they have to guess what a value meant? Was timing surprising?
