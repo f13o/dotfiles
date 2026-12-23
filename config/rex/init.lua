@@ -26,4 +26,39 @@ rex.action({
 	end,
 })
 
-rex.bind("ctrl+shift+0", "switch_to_project", { name = "dotfiles", dir = "~/ws/p/dotfiles" })
+local config_home = os.getenv("XDG_CONFIG_HOME") or os.getenv("HOME") .. "/.config"
+local file = io.open(config_home .. "/rex/projects.json", "r")
+if not file then
+	return
+end
+local contents = file:read("*a")
+file:close()
+local projects = assert(rex.json.decode(contents))
+
+rex.action({
+	name = "pick_project",
+	title = "Pick Project",
+	run = function()
+		local items = {}
+		for project, dir in pairs(projects) do
+			table.insert(items, { id = project, subtitle = dir, icon = "folder" })
+		end
+		table.sort(items, function(a, b)
+			return a.id < b.id
+		end)
+		local name = rex.ui.pick({ title = "Switch to Project", placeholder = "Filter projects", items = items })
+		if not name then
+			return
+		end
+
+		local _, err = rex.invoke("switch_to_project", { name = name, dir = projects[name] })
+		if err then
+			error(err, 0)
+		end
+	end,
+})
+
+rex.bind("ctrl+shift+p", "pick_project")
+if projects.dotfiles then
+	rex.bind("ctrl+shift+0", "switch_to_project", { name = "dotfiles", dir = projects.dotfiles })
+end

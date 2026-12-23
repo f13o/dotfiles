@@ -1,2 +1,3 @@
 .claude/settings.local.json
+config/rex/projects.json
 utils/input-source/input-source
