@@ -70,6 +70,7 @@ if [ "$install_dev" = true ]; then
     pnpm \
     uv \
     1password-cli \
+    rumdl \
     nono
 
   pnpm install -g @earendil-works/pi-coding-agent
