@@ -4,7 +4,10 @@
 # Core apps
 sh install.sh
 
-stow -t ~/.config config/
+stow --ignore='^jots$' -t ~/.config config/
+
+mkdir -p ~/.jots/templates
+stow -d config/jots -t ~/.jots/templates templates
 
 stow -t ~ git zsh
 stow -d ai -t ~ claude codex

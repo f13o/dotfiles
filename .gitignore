@@ -1,3 +1,4 @@
 .claude/settings.local.json
+config/jots/index.json
 config/rex/projects.json
 utils/input-source/input-source
