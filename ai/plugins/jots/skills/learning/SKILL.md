@@ -1,5 +1,5 @@
 ---
-name: learning-jot
+name: learning
 description: Record the substantive questions from the current LLM conversation in a dated learning jot when the user asks to save a session for study.
 ---
 

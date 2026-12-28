@@ -1,0 +1,6 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "jots",
+  "version": "0.1.0",
+  "description": "Save study questions and tasks in daily project notes with Jots."
+}

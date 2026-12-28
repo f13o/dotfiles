@@ -20,6 +20,20 @@ stow -d ai -t ~/.claude/skills skills
   skills in `~/.codex/skills/.system/`.
 - `~/.claude/CLAUDE.md` and `~/.codex/AGENTS.md` resolve to `ai/AGENTS.md`.
 
+### Jots plugin for Codex
+
+Run from the dotfiles root with the Jots CLI installed.
+
+```sh
+mkdir -p ~/.jots/templates
+stow -d config/jots -t ~/.jots/templates templates
+codex plugin marketplace add ./ai
+codex plugin add jots@dotfiles
+```
+
+Start a new session to use `$jots:learning` and `$jots:tasks`. Edit the workflows in
+`ai/plugins/jots/skills/`. The shared `tasks-jot` shortcut points to the tasks workflow.
+
 ## Keymaps
 
 Set Caps lock to Esc

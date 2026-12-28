@@ -7,9 +7,24 @@ for detailed or deeper analysis.
 
 On tasks that aim to discover a wide system, present the results and questions in a Markdown
 document under `jots/` at the project root instead of the full response in the chat. This keeps
-working notes separate from project artifacts. Markdown files directly under `jots/` are ignored by
-the global Git ignore file. Choose the project root from task context; `jots` does not detect it
-automatically.
+working notes separate from project artifacts. The global Git ignore rule covers `jots/` and its
+subdirectories. Choose the project root from task context. `jots` does not detect it automatically.
+
+### Daily Jots
+
+Use the Jots plugin in any project when the user asks to save study questions or tasks, even
+if they don't name a skill. If the plugin is unavailable, read the corresponding
+`plugins/jots/skills/<name>/SKILL.md` relative to this file's real directory in dotfiles.
+
+- Use `$jots:learning` to save the conversation's questions for
+  study in `jots/learning/YYYY-MM-DD.md` with the tag `learning`.
+- Use `$jots:tasks` (shared skill `tasks-jot`) to record tasks or follow-ups as checkboxes in
+  `jots/tasks/YYYY-MM-DD.md` with the tag `jot-tasks`.
+
+Follow the skill's template and indexing instructions. Reuse the day's note for that project
+and category, avoid duplicate entries, and link the note in your reply.
+
+### Other project notes
 
 For new agent-written notes, run `jots new --no-editor "Note title"` from the project root. The
 command will create the folder if it does not exist yet. Write the body at the printed path and
