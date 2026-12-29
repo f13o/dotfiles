@@ -10,6 +10,22 @@ document under `jots/` at the project root instead of the full response in the c
 working notes separate from project artifacts. The global Git ignore rule covers `jots/` and its
 subdirectories. Choose the project root from task context. `jots` does not detect it automatically.
 
+### Jots across worktrees
+
+Notes are for the user and belong to the project, regardless of the active worktree. Unless the
+task explicitly requires worktree-specific notes, share the same `jots/` directory across all
+worktrees.
+
+Before reading or writing notes in a linked worktree:
+
+- Identify the primary worktree using `git worktree list --porcelain`.
+- Create `jots/` in the primary worktree if it does not exist.
+- Symlink the current worktree's `jots/` to the primary worktree's `jots/` if missing.
+- If an existing directory or symlink conflicts with this layout, ask the user before replacing it.
+
+Run `jots` commands from the primary worktree and use canonical paths when linking notes
+in replies. This prevents index entries and references from breaking when a worktree is removed.
+
 ### Daily Jots
 
 Use the Jots plugin in any project when the user asks to save study questions or tasks, even
